@@ -4,7 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "description": "LegalMatch frontend application with comprehensive mock mode for development and testing",
-  "keywords": ["legal", "react", "typescript", "vite", "mock-services"],
+  "keywords": [
+    "legal",
+    "react",
+    "typescript",
+    "vite",
+    "mock-services"
+  ],
   "scripts": {
     "dev": "vite",
     "dev:mock": "VITE_USE_MOCK_SERVICES=true vite",
@@ -48,9 +54,9 @@
     "zod": "^3.22.4"
   },
   "optionalDependencies": {
-    "@supabase/supabase-js": "^2.53.0",
     "@stripe/react-stripe-js": "^2.4.0",
     "@stripe/stripe-js": "^2.2.0",
+    "@supabase/supabase-js": "^2.53.0",
     "socket.io-client": "^4.7.4"
   },
   "devDependencies": {
