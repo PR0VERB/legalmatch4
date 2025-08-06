@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles following design system */
+@layer base {
+  html {
+    font-family: 'Inter', 'Nunito Sans', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-background text-neutral-800 antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+  
+  /* Ensure readable line length */
+  .readable {
+    max-width: 70ch;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  /* Button styles with micro-interactions */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 active:scale-[0.97];
+  }
+  
+  .btn-secondary {
+    @apply bg-neutral-100 text-neutral-700 hover:bg-neutral-200 focus:ring-neutral-500 active:scale-[0.97];
+  }
+  
+  .btn-accent {
+    @apply bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500 active:scale-[0.97];
+  }
+  
+  /* Input styles */
+  .input {
+    @apply w-full px-3 py-2 border border-border rounded bg-white text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+  
+  .input-light {
+    @apply bg-background-light;
+  }
+  
+  /* Card styles */
+  .card {
+    @apply bg-white rounded border border-border shadow-subtle;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-card-hover transition-shadow duration-200;
+  }
+  
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-neutral-200 animate-pulse rounded;
+  }
+  
+  /* Toast styles */
+  .toast {
+    @apply fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-white border border-border rounded shadow-card px-4 py-3 animate-slide-up;
+  }
+  
+  /* Trust signal styles */
+  .trust-signal {
+    @apply flex items-center space-x-2 text-sm text-neutral-600;
+  }
+  
+  /* Match card styles */
+  .match-card {
+    @apply card card-hover p-4 flex items-center space-x-4;
+  }
+  
+  /* Chat bubble styles */
+  .chat-bubble {
+    @apply max-w-xs lg:max-w-md px-4 py-2 rounded-lg;
+  }
+  
+  .chat-bubble-user {
+    @apply bg-primary-500 text-white ml-auto;
+  }
+  
+  .chat-bubble-lawyer {
+    @apply bg-neutral-100 text-neutral-800;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-spacing {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+}
+
+/* Animation keyframes */
+@keyframes scale-press {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { 
+    transform: translateY(10px); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
